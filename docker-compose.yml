@@ -7,28 +7,47 @@ services:
   # mysql es el nombre que vamos a dar a este primer servicio
   # Será el nombre que tendremos que usar cuando nos refiramos a él
   mysql:
-    image: mysql:5.7
-    ports:
-      - 3306:3306
+    image: mysql:8.0
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_USER: froga
-      MYSQL_PASSWORD: froga
-      MYSQL_DATABASE: froga
+      MYSQL_USER: junibaso
+      MYSQL_PASSWORD: junibaso
+      MYSQL_DATABASE: junibaso
+      
+    volumes:
+      - db_data:/var/lib/mysql
 
-  apache:
-    build: apache/
+  wordpress:
+    image: wordpress:latest
+    container_name: wp_app
+    restart: always
+    depends_on:
+      - mysql
     ports:
       - 80:80
+    environment:
+       WORDPRESS_DB_HOST: mysql:3306
+       WORDPRESS_DB_USER: junibaso
+       WORDPRESS_DB_PASSWORD: junibaso
+       WORDPRESS_DB_NAME: junibaso
     volumes:
-      - proyecto:/var/www/html/
+      - wp_data:/var/www/html
 
-  php:
-    build: php/
+  phpmyadmin:
+
+    image: phpmyadmin:latest
+    container_name: wp_phpmyadmin
+    restart: always
+    depends_on:
+      - mysql
     ports:
-      - 9000:9000
-    volumes:
-      - proyecto:/var/www/html/
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql
+     # PMA_USER: root
+     # PMA_PASSWORD: root
+
 
 volumes: 
-  proyecto:
+  db_data:
+  wp_data:
