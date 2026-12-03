@@ -1,7 +1,3 @@
-# Versión utilizada
-version: '3'
-
-# Configuración de los servidores que vamos a necesitar
 services: 
  
   # mysql es el nombre que vamos a dar a este primer servicio
